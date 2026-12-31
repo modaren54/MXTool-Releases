@@ -24,8 +24,9 @@
   .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid var(--ink)}
   .btn.primary{background:var(--ink);color:#fff}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
   .btn:hover{opacity:.85}
-  .diagram{margin:64px auto 0;max-width:860px;background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:36px 24px 20px}
-  .diagram figcaption{color:var(--muted);font-size:13px;margin-top:10px}
+  .diagram{margin:64px auto 0;max-width:960px;background:#0d1117;border:1px solid var(--line);border-radius:28px;padding:12px}
+  .diagram video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000}
+  .diagram figcaption{color:#a8b3bf;font-size:13px;margin:12px 4px 6px}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 8px}
   .fact{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left}
   .fact b{display:block;font-size:26px;letter-spacing:-.02em}.fact span{color:var(--muted);font-size:14px}
@@ -66,20 +67,12 @@
     <p class="sub">MXTool 把图形尺寸、导体参数、外壳与装配放进同一套参数里，生成生产图、成形图与下料备料信息。Windows 独立版与 AutoCAD 2025 插件版，双版共用同一份工程。</p>
     <div class="cta"><a class="btn primary" href="https://github.com/modaren54/MXTool-Releases/releases/tag/v2.3.0">下载 V2.3.0</a><a class="btn ghost" href="#features">了解功能</a></div>
 
-    <figure class="diagram" aria-label="母线弯头铜排走向示意图">
-      <svg viewBox="0 0 760 260" width="100%" role="img" aria-label="五线母线水平弯示意">
-        <g fill="none" stroke-linecap="round">
-          <path d="M70 60 H470 Q540 60 540 130 V225" stroke="#b87333" stroke-width="13"/>
-          <path d="M70 92 H438 Q508 92 508 162 V225" stroke="#c98a4b" stroke-width="13"/>
-          <path d="M70 124 H406 Q476 124 476 194 V225" stroke="#d9a05f" stroke-width="13"/>
-          <path d="M70 156 H374 Q444 156 444 225" stroke="#8a8a8a" stroke-width="13"/>
-          <path d="M70 188 H342 Q412 188 412 225" stroke="#c0c0c0" stroke-width="9"/>
-        </g>
-        <g font-size="15" fill="#6b6b6b" font-family="sans-serif">
-          <text x="34" y="66">L1</text><text x="34" y="98">L2</text><text x="34" y="130">L3</text><text x="40" y="162">N</text><text x="36" y="194">Pe</text>
-        </g>
-      </svg>
-      <figcaption>铜排走向示意（非软件截图）· 支持三相三线、四线、五线</figcaption>
+    <figure class="diagram">
+      <video controls preload="metadata" poster="mxtool-promo-poster.jpg" playsinline>
+        <source src="mxtool-promo.mp4" type="video/mp4">
+        您的浏览器不支持视频播放，请直接下载观看。
+      </video>
+      <figcaption>MXTool 宣传视频 · 所见，即所得（点击播放，含声音）</figcaption>
     </figure>
 
     <div class="facts">
