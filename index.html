@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MXTool 母线工具 — 母线生产图，填参数就出图</title>
+<meta name="description" content="MXTool 母线工具 V2.3.0：Windows 独立版与 AutoCAD 2025 插件版，参数化生成母线生产图、成形图、下料与备料信息。免费公开。">
+<style>
+  :root{--ink:#111;--muted:#6b6b6b;--line:#e7e7e7;--bg:#fff;--soft:#f7f7f5;--copper:#b87333;--radius:20px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:18px}.logo span{color:var(--muted);font-weight:500;margin-left:8px;font-size:14px}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);background:#fff}
+  .pill i{width:7px;height:7px;border-radius:50%;background:#2e9e5b;display:inline-block}
+  .hero{padding:96px 0 72px;text-align:center}
+  h1{font-size:clamp(40px,6.4vw,72px);line-height:1.12;letter-spacing:-.03em;margin:26px 0 20px;font-weight:700}
+  .sub{max-width:680px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+  .cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn:hover{opacity:.85}
+  .diagram{margin:64px auto 0;max-width:860px;background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:36px 24px 20px}
+  .diagram figcaption{color:var(--muted);font-size:13px;margin-top:10px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 8px}
+  .fact{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left}
+  .fact b{display:block;font-size:26px;letter-spacing:-.02em}.fact span{color:var(--muted);font-size:14px}
+  section{padding:80px 0 8px}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:700}
+  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.2;margin:12px 0 14px}
+  .lead{color:var(--muted);max-width:640px;margin:0 0 36px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff}
+  .card h3{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:15px;background:#fff}
+  .versions{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .version{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:34px}
+  .version h3{margin:0 0 8px;font-size:22px}.version p{color:var(--muted);margin:0 0 18px;font-size:15px}
+  code{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{border-top:2px solid var(--ink);padding-top:20px}
+  .step b{display:block;font-size:17px;margin-bottom:8px}.step p{color:var(--muted);margin:0;font-size:15px}
+  .step .n{font-size:13px;color:var(--copper);font-weight:700;letter-spacing:.1em}
+  .note{background:var(--ink);color:#fff;border-radius:28px;padding:44px;text-align:center;margin:80px 0}
+  .note h2{margin-top:0}.note p{color:#c9c9c9;max-width:560px;margin:0 auto}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:760px){.links{display:none}.facts,.grid,.versions,.steps{grid-template-columns:1fr}.hero{padding:64px 0 48px}.note{padding:32px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#">MXTool<span>母线工具</span></a>
+  <div class="links"><a href="#features">功能</a><a href="#shapes">图形</a><a href="#versions">双版本</a><a href="#update">V2.3.0</a><a href="#start">使用方式</a></div>
+</nav></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill"><i></i>V2.3.0 · 2026-12-31 已封版 · 免费公开</span>
+    <h1>母线生产图，<br>填参数就出图。</h1>
+    <p class="sub">MXTool 把图形尺寸、导体参数、外壳与装配放进同一套参数里，生成生产图、成形图与下料备料信息。Windows 独立版与 AutoCAD 2025 插件版，双版共用同一份工程。</p>
+    <div class="cta"><a class="btn primary" href="https://github.com/modaren54/MXTool-Releases/releases/tag/v2.3.0">下载 V2.3.0</a><a class="btn ghost" href="#features">了解功能</a></div>
+
+    <figure class="diagram" aria-label="母线弯头铜排走向示意图">
+      <svg viewBox="0 0 760 260" width="100%" role="img" aria-label="五线母线水平弯示意">
+        <g fill="none" stroke-linecap="round">
+          <path d="M70 60 H470 Q540 60 540 130 V225" stroke="#b87333" stroke-width="13"/>
+          <path d="M70 92 H438 Q508 92 508 162 V225" stroke="#c98a4b" stroke-width="13"/>
+          <path d="M70 124 H406 Q476 124 476 194 V225" stroke="#d9a05f" stroke-width="13"/>
+          <path d="M70 156 H374 Q444 156 444 225" stroke="#8a8a8a" stroke-width="13"/>
+          <path d="M70 188 H342 Q412 188 412 225" stroke="#c0c0c0" stroke-width="9"/>
+        </g>
+        <g font-size="15" fill="#6b6b6b" font-family="sans-serif">
+          <text x="34" y="66">L1</text><text x="34" y="98">L2</text><text x="34" y="130">L3</text><text x="40" y="162">N</text><text x="36" y="194">Pe</text>
+        </g>
+      </svg>
+      <figcaption>铜排走向示意（非软件截图）· 支持三相三线、四线、五线</figcaption>
+    </figure>
+
+    <div class="facts">
+      <div class="fact"><b>双版本</b><span>Windows 独立版 + AutoCAD 2025 插件版</span></div>
+      <div class="fact"><b>9 种图形</b><span>直段、弯头、Z 字弯、组合弯与垂直三通</span></div>
+      <div class="fact"><b>.mxt 工程</b><span>双版共用厂家预设、始端库与同一工程</span></div>
+      <div class="fact"><b>整套出图</b><span>生产图、成形图、下料表与 Excel 一并生成</span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="kicker">核心能力</div>
+    <h2>从参数到车间图纸，一条线走完。</h2>
+    <p class="lead">主页依次填写图形与尺寸、导体参数、外壳与装配，模型随参数联动；加入清单后整套出图，不必在表格和图纸之间来回抄数。</p>
+    <div class="grid">
+      <div class="card"><h3>参数化出图</h3><p>按相序核对每根铜排的分段长度、折弯位置与焊接关系，盖板、侧板的下料长度、斜切方向和拼焊位置一并算清。</p></div>
+      <div class="card"><h3>三维订单复核</h3><p>旋转、平移、缩放查看整件，逐相检查走向、孔位、端面与截面；悬停铜排即可看到各段长度和折角。</p></div>
+      <div class="card"><h3>下料与备料</h3><p>导体分层、分相按件数备料，外壳合计用量自动汇总；导出 Excel 目录、导体下料和外壳备料三张表。</p></div>
+      <div class="card"><h3>双层母线</h3><p>双盖板无缝叠加或共用隔板两种叠放方式；直段和六种弯头支持双层，上下层一致时共用一套加工图。</p></div>
+    </div>
+  </section>
+
+  <section id="shapes">
+    <div class="kicker">支持图形</div>
+    <h2>车间常见的走向，都在里面。</h2>
+    <p class="lead">等宽与变径三通、左转与右转组合弯分别建模，尺寸标注支持最长边与中心点两种量法。</p>
+    <div class="chips">
+      <span class="chip">直段</span><span class="chip">水平弯</span><span class="chip">垂直弯</span>
+      <span class="chip">水平 Z 字弯</span><span class="chip">垂直 Z 字弯</span>
+      <span class="chip">组合弯（左转型）</span><span class="chip">组合弯（右转型）</span>
+      <span class="chip">垂直三通（等径）</span><span class="chip">垂直三通（变径）</span>
+      <span class="chip">双层母线</span>
+    </div>
+  </section>
+
+  <section id="versions">
+    <div class="kicker">双版本</div>
+    <h2>有 CAD 用插件，没有也能独立跑。</h2>
+    <p class="lead">两个版本共用本机厂家预设和始端库，同一份 .mxt 工程可以在两边打开。</p>
+    <div class="versions">
+      <div class="version">
+        <h3>Windows 独立版</h3>
+        <p>完整解压后启动 <code>MXTool.Desktop.exe</code>，无需安装 AutoCAD。确认参数后导出整套 PDF 与 Excel。</p>
+        <span class="pill">Windows x64</span>
+      </div>
+      <div class="version">
+        <h3>AutoCAD 2025 插件版</h3>
+        <p>在新的 AutoCAD 2025 x64 会话中用 <code>NETLOAD</code> 加载 <code>MXTool.dll</code>，再执行 <code>MXTOOL</code>，在当前图纸生成可编辑图元。</p>
+        <span class="pill">AutoCAD 2025 x64</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="update">
+    <div class="kicker">V2.3.0 更新</div>
+    <h2>排厚排宽，直接填。</h2>
+    <p class="lead">2026 年 12 月 31 日封版。这一版把最常用的两个参数放到了手边。</p>
+    <div class="grid">
+      <div class="card"><h3>排厚与排宽直填</h3><p>主排、N、Pe 厚度可填 1–15 mm（最多一位小数），排宽可填 20–300 mm 整数；在主页填写，或直接点击模型标注原位修改。N、Pe 可跟随主排，也可单独固定。</p></div>
+      <div class="card"><h3>三维订单复核</h3><p>从项目清单一键打开订单模型，真实、柔和、鲜明三种配色随手切换；连接器伸出、始端齐平、孔阵偏移都标在模型上核对。</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="kicker">使用方式</div>
+    <h2>三步，从尺寸到图纸。</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><b>填参数</b><p>填写图形与尺寸、导体参数、外壳与装配，模型实时预览，输入超限会保留原文并提示修正。</p></div>
+      <div class="step"><span class="n">02</span><b>加入清单</b><p>每件图形录入项目清单，编号与件数随图走；三维复核确认无误后再出图。</p></div>
+      <div class="step"><span class="n">03</span><b>整套出图</b><p>一键生成整套生产图与 Excel 下料备料表，标题栏自动带上项目名称、编号与件数。</p></div>
+    </div>
+  </section>
+
+  <div class="note" id="download">
+    <h2>V2.3.0，免费公开。</h2>
+    <p>在 GitHub 发布页下载 MXTool-V2.3.0.zip，并使用对应的 .sha256 文件校验完整性。</p>
+    <div class="cta"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="https://github.com/modaren54/MXTool-Releases/releases/tag/v2.3.0">前往下载</a></div>
+  </div>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+  <span>MXTool 母线工具 · V2.3.0</span><span>Windows 独立版 · AutoCAD 2025 插件版</span>
+</div></footer>
+</body>
+</html>
